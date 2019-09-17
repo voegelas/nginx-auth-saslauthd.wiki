@@ -2,4 +2,4 @@
 
 ## HOWTOs
 * [[Build your own Debian package]]
-* [[LDAP authentication]]
+* [[LDAP authentication with saslauthd]]
