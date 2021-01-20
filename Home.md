@@ -1,5 +1,1 @@
-# Welcome to the nginx-auth-saslauthd wiki!
-
-## HOWTOs
-* [[Build your own Debian package]]
-* [[LDAP authentication with saslauthd]]
+The wiki has been moved to [GitLab.com](https://gitlab.com/voegelas/nginx-auth-saslauthd/-/wikis/home).
