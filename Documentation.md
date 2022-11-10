@@ -326,6 +326,11 @@ daemon from [Cyrus SASL](https://www.cyrusimap.org/sasl/).
 
 None known.
 
+# BUGS AND LIMITATIONS
+
+Basic authentication doesn't encrypt the credentials.  Protect your site with
+HTTPS.
+
 # SEE ALSO
 
 [Mojolicious](https://metacpan.org/pod/Mojolicious), [Mojolicious::Guides::Cookbook](https://metacpan.org/pod/Mojolicious%3A%3AGuides%3A%3ACookbook), saslauthd(8),
@@ -334,11 +339,6 @@ None known.
 # AUTHOR
 
 Andreas Vögele
-
-# BUGS AND LIMITATIONS
-
-Basic authentication doesn't encrypt the credentials.  Protect your site with
-HTTPS.
 
 # LICENSE AND COPYRIGHT
 
