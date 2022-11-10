@@ -324,7 +324,7 @@ daemon from [Cyrus SASL](https://www.cyrusimap.org/sasl/).
 
 # INCOMPATIBILITIES
 
-None known.
+None.
 
 # BUGS AND LIMITATIONS
 
