@@ -3,7 +3,7 @@ Let's create a virtual machine with [Vagrant](https://en.wikipedia.org/wiki/Vagr
 ```shell
 mkdir test-nginx
 cd test-nginx
-vagrant init generic/ubuntu2204
+vagrant init debian/bookworm64
 vagrant up
 vagrant ssh
 ```
@@ -20,7 +20,7 @@ Get the source package.
 ```shell
 wget -q --no-parent -r -nd -A .dsc,.diff.gz,.orig.tar.gz \
   --accept-regex nginx-auth-saslauthd \
-  https://download.opensuse.org/repositories/home:/voegelas/xUbuntu_22.04/
+  https://download.opensuse.org/repositories/home:/voegelas/Debian_12/
 ```
     
 Build the package.
