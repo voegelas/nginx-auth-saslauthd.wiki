@@ -81,6 +81,8 @@ location = /auth {
 }
 ```
 
+### CACHING
+
 **nginx** can be configured to [cache](http://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache) authentication requests, but the
 credentials will be stored in cleartext.
 
@@ -94,6 +96,28 @@ http {
       proxy_cache_key "$http_authorization";
       proxy_cache_valid 200 10m;
     }
+  }
+}
+```
+
+### LOGGING
+
+Configure **nginx** to log authentication failures.
+
+```nginx
+http {
+  map "$status $remote_user" $auth_failed {
+    default 0;
+    "~^401 ([^-]|..)" 1;
+  }
+
+  log_format auth '$status $remote_addr "$remote_user" "$request"
+    "$http_user_agent"';
+
+  server {
+    access_log
+      syslog:server=unix:/dev/log,facility=auth,severity=warn,nohostname
+      auth if=$auth_failed;
   }
 }
 ```
@@ -342,7 +366,7 @@ Andreas Vögele
 
 # LICENSE AND COPYRIGHT
 
-Copyright (C) 2017-2022 Andreas Vögele
+Copyright (C) 2017-2023 Andreas Vögele
 
 Permission to use, copy, modify, and distribute this software for any
 purpose with or without fee is hereby granted, provided that the above
