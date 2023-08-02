@@ -14,4 +14,3 @@ directive.
 * [[How to use saslauthd with IMAP|How to use saslauthd with IMAP]]
 * [[How to protect saslauthd with systemd|How to protect saslauthd with systemd]]
 * [[How to use SOGo with Nginx and Basic authentication|How to use SOGo with Nginx and Basic authentication]]
-* [[How to log authentication failures|How to log authentication failures]]
