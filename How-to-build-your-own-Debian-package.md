@@ -1,18 +1,15 @@
-Let's create a virtual machine with [Vagrant](https://en.wikipedia.org/wiki/Vagrant_(software)).
+Let's create a virtual machine with [LXC](https://linuxcontainers.org/), for example.
 
 ```shell
-mkdir test-nginx
-cd test-nginx
-vagrant init debian/bookworm64
-vagrant up
-vagrant ssh
+lxc-create -n test-nginx -t download -- -d debian -r bookworm -a amd64
+lxc-start -n test-nginx
+env LC_ALL=C lxc-attach -n test-nginx
 ```
 
 Install the build dependencies.
 
 ```shell
-sudo apt update
-sudo apt install -y build-essential debhelper libmojolicious-perl libtemplate-perl
+apt install -y build-essential debhelper libmojolicious-perl libtemplate-perl wget
 ```
 
 Get the source package.
@@ -35,10 +32,10 @@ cd ..
 Install the created package and its runtime dependencies.
 
 ```shell
-sudo apt install -y libnss-systemd nginx sasl2-bin
-echo START=yes | sudo tee -a /etc/default/saslauthd
-sudo systemctl restart saslauthd.service
-sudo dpkg -i nginx-auth-saslauthd_*.deb
+apt install -y libnss-systemd nginx sasl2-bin
+echo START=yes | tee -a /etc/default/saslauthd
+systemctl restart saslauthd.service
+dpkg -i nginx-auth-saslauthd_*.deb
 ```
 
 Edit `/etc/nginx/sites-available/default`. Delegate the authentication to the saslauthd daemon with [auth_request](https://nginx.org/en/docs/http/ngx_http_auth_request_module.html).
@@ -61,22 +58,22 @@ location = /auth {
 Reload the configuration.
 
 ```shell
-sudo nginx -t
-sudo nginx -s reload
+nginx -t
+nginx -s reload
 ```
 
-Set the vagrant user's password to something that you can easily remember, for example "secret".
+Add a user and set the password to something that you can easily remember, for example "secret".
 
 ```shell
-sudo passwd vagrant
+adduser testuser
 ```
 
 Test the saslauthd daemon and nginx.
 
 ```shell
-sudo testsaslauthd -s nginx -u vagrant -p 'secret'
+testsaslauthd -s nginx -u testuser -p 'secret'
 wget -S -O - http://localhost/
-wget -S -O - http://vagrant:secret@localhost/
+wget -S -O - http://testuser:secret@localhost/
 ```
 
 Don't forget to configure [HTTPS](http://nginx.org/en/docs/http/ngx_http_ssl_module.html) on production.
