@@ -44,7 +44,7 @@ sudo testsaslauthd -u $USER -p 'your password'
 
 ## Two passwords
 
-The IMAP server [Dovecot](https://www.dovecot.org/) supports multiple password databases. For example, if you would like to use different passwords on your workstations and mobile devices for email access, you could add additional password file settings to `/etc/dovecot/conf.d/10-auth.conf`.
+The IMAP server [Dovecot](https://www.dovecot.org/) supports [multiple password databases](https://doc.dovecot.org/2.3/configuration_manual/authentication/multiple_authentication_databases/). For example, if you would like to use different passwords on your workstations and mobile devices for email access, you could add additional password file settings to `/etc/dovecot/conf.d/10-auth.conf`.
 
 ```conf
 !include auth-passwdfile.conf.ext
@@ -77,6 +77,6 @@ user1:{CRYPT}$2y$05$oGWbpR9dduG3qPHVQ6R3jexmVeBA2iGqgtEkb4hJmRP3e/f4QcXGC
 user2:{CRYPT}$2y$05$tGoOPw3tg/oZPEX4NhG6RuHjGBxFDr3Y0AwZtwQceD7Vvzw3qXxJq
 ```
 
-Read [Postfix and Dovecot SASL](https://doc.dovecot.org/configuration_manual/howto/postfix_and_dovecot_sasl/) or [Exim's documentation](https://www.exim.org/exim-html-current/doc/html/spec_html/ch-the_dovecot_authenticator.html) for information on how to use Dovecot for SMTP authentication.
+Read [Postfix and Dovecot SASL](https://doc.dovecot.org/2.3/configuration_manual/howto/postfix_and_dovecot_sasl/) or [Exim's documentation](https://www.exim.org/exim-html-current/doc/html/spec_html/ch-the_dovecot_authenticator.html) for information on how to use Dovecot for SMTP authentication.
 
 **Note:** Don't enable credential caching, i.e. don't pass the option "-c" to the saslauthd daemon if you use multiple passwords to access your mail server.
